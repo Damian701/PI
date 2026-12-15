@@ -5,6 +5,8 @@
 #include <iomanip>
 #include <string>
 
+using namespace std;
+
 inline double f(double x) {
     return 4.0 / (1.0 + x * x);
 }
@@ -14,18 +16,18 @@ int main(int argc, char* argv[]) {
     int num_threads = 0;
 
     if (argc == 3) {
-        num_steps = std::stoll(argv[1]);
-        num_threads = std::stoi(argv[2]);
+        num_steps = stoll(argv[1]);
+        num_threads = stoi(argv[2]);
     }
     else {
-        std::cout << "Podaj liczbe podzialow przedzialu calki (np. 100000000): ";
-        std::cin >> num_steps;
-        std::cout << "Podaj liczbe watkow (1 - 50): ";
-        std::cin >> num_threads;
+        cout << "Podaj liczbe podzialow przedzialu calki (np. 100000000): ";
+        cin >> num_steps;
+        cout << "Podaj liczbe watkow (1 - 50): ";
+        cin >> num_threads;
     }
 
     if (num_steps <= 0 || num_threads <= 0) {
-        std::cerr << "Blad: Liczba krokow oraz liczba watkow musza byc wieksze od zera.\n";
+        cerr << "Blad: Liczba krokow oraz liczba watkow musza byc wieksze od zera.\n";
         return 1;
     }
 
@@ -34,11 +36,11 @@ int main(int argc, char* argv[]) {
     }
 
     double step = 1.0 / static_cast<double>(num_steps);
-    std::vector<double> partial_sums(num_threads, 0.0);
-    std::vector<std::thread> threads;
+    vector<double> partial_sums(num_threads, 0.0);
+    vector<thread> threads;
     threads.reserve(num_threads);
 
-    auto start_time = std::chrono::high_resolution_clock::now();
+    auto start_time = chrono::high_resolution_clock::now();
 
     long long chunk_size = num_steps / num_threads;
 
@@ -69,13 +71,13 @@ int main(int argc, char* argv[]) {
 
     double pi = total_sum * step;
 
-    auto end_time = std::chrono::high_resolution_clock::now();
-    std::chrono::duration<double> elapsed = end_time - start_time;
+    auto end_time = chrono::high_resolution_clock::now();
+    chrono::duration<double> elapsed = end_time - start_time;
 
-    std::cout << std::fixed << std::setprecision(15);
-    std::cout << "Wynik PI: " << pi << "\n";
-    std::cout << std::setprecision(6);
-    std::cout << "Czas obliczen: " << elapsed.count() << " s\n";
+    cout << fixed << setprecision(15);
+    cout << "Wynik PI: " << pi << "\n";
+    cout << setprecision(6);
+    cout << "Czas obliczen: " << elapsed.count() << " s\n";
 
     return 0;
 }
